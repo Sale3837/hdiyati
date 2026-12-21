@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sale3837.github.io/hdiyati/sitemap.xml
