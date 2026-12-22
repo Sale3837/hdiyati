@@ -414,6 +414,20 @@ const GIFTS_RAW=`☕|مكينة قهوة كبسولات نسبريسو فيرت�
 🏡|لوحة ترحيب بالباب بالاسم|80|250|a|ae|ديكور|بيت جديد|personalized door sign|أول شي يشوفه الضيف
 🍎|ساعة آبل للأم أو الأب لمتابعة الصحة|1200|2000|a|e|تقنية|يوم الأم,تقاعد|apple watch health|تنبهه وتطمنكم عليه
 🎂|كيكة مخصصة من محل حلويات|150|400|a|kyae|عام|عيد ميلاد,تخرج,نجاح,ترقية|custom cake|الفرحة ما تكمل بدونها
+🃏|لعبة أونو (UNO) الأصلية|20|40|a|kya|ألعاب,أطفال|عيد ميلاد,نجاح,عيد الفطر|uno cards|لعبة خفيفة تجمع العائلة والأصحاب
+🧩|بزل صور 500 قطعة|25|60|a|kya|ألعاب,فن ورسم|عام|jigsaw puzzle 500|تسلية هادية وممتعة
+🧩|مكعب روبيك أصلي|15|40|a|ky|ألعاب,أطفال|نجاح,عيد ميلاد|rubik cube|تحدي ذكي يدرّب العقل
+🚗|طقم سيارات هوت ويلز صغيرة|20|50|m|k|أطفال,ألعاب,سيارات|عيد ميلاد,عيد الفطر,نجاح|hot wheels 5 pack|الأولاد يعشقونها
+🎨|كتاب تلوين مع ألوان|15|35|a|k|أطفال,فن ورسم|عيد ميلاد,عيد الفطر|kids coloring book crayons|يرسم ويلوّن لساعات
+✨|سلايم وألعاب عجين ملونة|20|45|a|k|أطفال,ألعاب|عيد ميلاد,عيد الفطر|kids slime kit|ممتعة ويحبها الصغار
+🫧|مسدس فقاعات صابون|20|45|a|k|أطفال,ألعاب|عيد الفطر,عيد ميلاد|bubble gun kids|فرحة الأطفال بالطلعات
+⭐|ستيكرات وملصقات أطفال كثيرة|10|30|a|k|أطفال,فن ورسم|عام|kids sticker book|بسيطة وتفرّح الصغار
+🧸|دمية صغيرة ناعمة|20|45|f|k|أطفال|عيد ميلاد,عيد الفطر|small plush doll|رفيقة ناعمة للبنات
+🍫|علبة شوكولاتة صغيرة أنيقة|20|40|a|kyae|عام|عام,شكر وتقدير,اعتذار,عيد الفطر|chocolate gift small|حلاوة بسيطة توصل الفرحة
+☕|كوب سيراميك بعبارة حلوة|25|50|a|yae|قهوة|عام,شكر وتقدير|ceramic mug arabic|يستخدمه كل صباح ويتذكرك
+🕯️|شمعة معطرة صغيرة|20|50|a|yae|عطور,ديكور|عام,شكر وتقدير|small scented candle|ريحة حلوة بسعر بسيط
+🔑|ميدالية مفاتيح جلد بالحرف|20|45|a|yae|أزياء|عام|leather keychain initial|لمسة شخصية يحملها كل يوم
+📱|ستاند جوال للمكتب|15|40|a|ya|تقنية|وظيفة جديدة,عام|phone stand desk|عملي وبسيط
 `;
 // ---------- محرك الاقتراحات (بدون ذكاء اصطناعي) ----------
 const AMZ_TAG="hdiyati-21"; // كود عمولة أمازون
@@ -430,14 +444,17 @@ function localSuggest(more){
   const budget=num($("budget").value)||300,F=isF(),ags=ageSet(),want=wantLikes(),o=OCC[occ],w=WHO[who];
   const rom=["زوجتي","زوجي","خطيبتي","خطيبي"].includes(w);
   if(!more)shownIds=new Set();
-  const pool=GIFTS.map((x,i)=>({...x,i})).filter(x=>!shownIds.has(x.i)&&(x.g==="a"||x.g===(F?"f":"m"))&&x.ag.split("").some(a=>ags.includes(a))&&x.lo<=budget*1.05);
+  const base=GIFTS.map((x,i)=>({...x,i})).filter(x=>!shownIds.has(x.i)&&(x.g==="a"||x.g===(F?"f":"m"))&&x.ag.split("").some(a=>ags.includes(a)));
+  let cap=budget*1.05,pool=base.filter(x=>x.lo<=cap);window._over=false;
+  const okLike=p=>!want.size||p.filter(x=>x.lk.some(k=>want.has(k))).length>=3;
+  for(const m of[1.6,2.5,4,1e9]){if(pool.length>=6&&okLike(pool))break;cap=budget*m;pool=base.filter(x=>x.lo<=cap);window._over=true}
   const sc=x=>{const lm=x.lk.filter(k=>want.has(k)).length;let s=lm*6;if(x.oc.includes(o))s+=4;else if(x.oc.includes("عام"))s+=1;
     if(rom&&x.oc.some(c=>["ذكرى زواج","خطوبة","ملكة"].includes(c)))s+=2;if(x.hi>=budget*.45)s+=1.5;if(want.size&&!lm&&!x.lk.includes("عام"))s-=8;return s+Math.random()*2.2};
   const ranked=pool.map(x=>({x,s:sc(x),lm:x.lk.some(k=>want.has(k))})).sort((a,b)=>b.s-a.s);
   const out=[],used={};
   for(const r of ranked){if(out.length>=6)break;const k=r.x.lk[0];if((used[k]||0)>=2&&ranked.length>12)continue;used[k]=(used[k]||0)+1;out.push(r)}
   out.forEach(r=>shownIds.add(r.x.i));
-  return out.map(({x,lm})=>({emoji:x.e,name:x.n,price:`تقريبًا ${x.lo}–${Math.min(x.hi,Math.max(budget,x.lo))} ريال`,why:x.why,tag:lm?"على ذوقه":x.oc.includes(o)?"للمناسبة":"",q:x.q}));
+  return out.map(({x,lm})=>({emoji:x.e,name:x.n,price:x.lo>budget?`تقريبًا ${x.lo}–${x.hi} ريال (أعلى شوي من ميزانيتك)`:(Math.min(x.hi,Math.max(budget,x.lo))<=x.lo?`تقريبًا ${x.lo} ريال`:`تقريبًا ${x.lo}–${Math.min(x.hi,Math.max(budget,x.lo))} ريال`),why:x.why,tag:lm?"على ذوقه":x.oc.includes(o)?"للمناسبة":"",q:x.q}));
 }
 async function suggest(more){
   const btn=more?$("bMore"):$("bSuggest");btn.disabled=true;
