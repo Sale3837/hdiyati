@@ -215,7 +215,7 @@ const myId=store("hd_id")||("u"+Math.random().toString(36).slice(2,10));store("h
 })();
 
 // ---------- advisor ----------
-const shopLinks=q=>[["أمازون","https://www.amazon.sa/s?k="+encodeURIComponent(q)+(AMZ_TAG?"&tag="+AMZ_TAG:"")],["نون","https://www.noon.com/saudi-ar/search/?q="+encodeURIComponent(q)]];
+const shopLinks=q=>[["أمازون","https://www.amazon.sa/s?k="+encodeURIComponent(q)+(AMZ_TAG?"&tag="+AMZ_TAG:"")]];
 function openLink(u){if(/^https:\/\//.test(u))window.open(u,"_blank","noopener");}
 let lastGifts=[],msgList=[],pickMsg=0,design=0;
 const GIFTS_RAW=`☕|مكينة قهوة كبسولات نسبريسو فيرتو|450|750|a|yae|قهوة|عام,بيت جديد,زواج|nespresso vertuo|لعشاق القهوة: كوب مثل الكوفي في بيته بضغطة زر
