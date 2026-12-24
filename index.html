@@ -216,12 +216,14 @@ const myId=store("hd_id")||("u"+Math.random().toString(36).slice(2,10));store("h
 })();
 
 // ---------- advisor ----------
-const STORES={dk:["DKNY","https://plrvq.com/g/o8vhdobxgs04ad7a3753414deb9469/"]};
+const STORES={dk:["DKNY","https://plrvq.com/g/o8vhdobxgs04ad7a3753414deb9469/"],ew:["Eyewa","https://dorinebeaumont.com/g/5brfq9vg0i04ad7a3753b7da7466f8/"]};
 const ALI="https://rzekl.com/g/1e8d11449404ad7a375316525dc3e8/";
 const shopLinks=(q,hi)=>{if(q&&q[0]=="@"&&STORES[q.slice(1)])return[STORES[q.slice(1)]];const L=[["أمازون","https://www.amazon.sa/s?k="+encodeURIComponent(q)+(AMZ_TAG?"&tag="+AMZ_TAG:"")]];if(hi&&hi<=200)L.push(["AliExpress",ALI+"?ulp="+encodeURIComponent("https://www.aliexpress.com/w/wholesale-"+q.trim().replace(/\s+/g,"-")+".html")]);return L};
 function openLink(u){if(/^https:\/\//.test(u))window.open(u,"_blank","noopener");}
 let lastGifts=[],msgList=[],pickMsg=0,design=0;
-const GIFTS_RAW=`👜|شنطة يد DKNY نسائية|600|1800|f|yae|أزياء|عيد ميلاد,تخرج,ذكرى زواج,يوم الأم,عام|@dk|شنطة ماركة نيويوركية تفرح فيها أي بنت
+const GIFTS_RAW=`🕶️|نظارة شمسية رجالي ماركة (راي بان وغيرها)|350|1000|m|ya|أزياء,سفر|عيد ميلاد,تخرج,عام|@ew|ستايل وحماية من شمسنا القوية
+🕶️|نظارة شمسية نسائية ماركة|350|1200|f|ya|أزياء,سفر|عيد ميلاد,تخرج,ذكرى زواج,عام|@ew|تكمّل إطلالتها وتحمي عيونها
+👜|شنطة يد DKNY نسائية|600|1800|f|yae|أزياء|عيد ميلاد,تخرج,ذكرى زواج,يوم الأم,عام|@dk|شنطة ماركة نيويوركية تفرح فيها أي بنت
 👛|محفظة نسائية DKNY|250|600|f|ya|أزياء|عيد ميلاد,تخرج,عام|@dk|صغيرة وفخمة وتستخدمها كل يوم
 🧥|جاكيت أو هودي DKNY|350|900|a|ya|أزياء|عيد ميلاد,تخرج,عام|@dk|لبس ماركة مريح وستايل
 ☕|مكينة قهوة كبسولات نسبريسو فيرتو|450|750|a|yae|قهوة|عام,بيت جديد,زواج|nespresso vertuo|لعشاق القهوة: كوب مثل الكوفي في بيته بضغطة زر
