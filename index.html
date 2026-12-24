@@ -216,10 +216,14 @@ const myId=store("hd_id")||("u"+Math.random().toString(36).slice(2,10));store("h
 })();
 
 // ---------- advisor ----------
-const shopLinks=q=>[["أمازون","https://www.amazon.sa/s?k="+encodeURIComponent(q)+(AMZ_TAG?"&tag="+AMZ_TAG:"")]];
+const STORES={dk:["DKNY","https://plrvq.com/g/o8vhdobxgs04ad7a3753414deb9469/"]};
+const shopLinks=q=>q&&q[0]=="@"&&STORES[q.slice(1)]?[STORES[q.slice(1)]]:[["أمازون","https://www.amazon.sa/s?k="+encodeURIComponent(q)+(AMZ_TAG?"&tag="+AMZ_TAG:"")]];
 function openLink(u){if(/^https:\/\//.test(u))window.open(u,"_blank","noopener");}
 let lastGifts=[],msgList=[],pickMsg=0,design=0;
-const GIFTS_RAW=`☕|مكينة قهوة كبسولات نسبريسو فيرتو|450|750|a|yae|قهوة|عام,بيت جديد,زواج|nespresso vertuo|لعشاق القهوة: كوب مثل الكوفي في بيته بضغطة زر
+const GIFTS_RAW=`👜|شنطة يد DKNY نسائية|600|1800|f|yae|أزياء|عيد ميلاد,تخرج,ذكرى زواج,يوم الأم,عام|@dk|شنطة ماركة نيويوركية تفرح فيها أي بنت
+👛|محفظة نسائية DKNY|250|600|f|ya|أزياء|عيد ميلاد,تخرج,عام|@dk|صغيرة وفخمة وتستخدمها كل يوم
+🧥|جاكيت أو هودي DKNY|350|900|a|ya|أزياء|عيد ميلاد,تخرج,عام|@dk|لبس ماركة مريح وستايل
+☕|مكينة قهوة كبسولات نسبريسو فيرتو|450|750|a|yae|قهوة|عام,بيت جديد,زواج|nespresso vertuo|لعشاق القهوة: كوب مثل الكوفي في بيته بضغطة زر
 ☕|مكينة إسبريسو منزلية مع مبخّر حليب|600|1500|a|ya|قهوة|بيت جديد,ترقية|espresso machine milk frother|يسوي لاتيه وكابتشينو مثل الباريستا
 ☕|طقم أدوات القهوة المختصة V60 كامل|150|300|a|ya|قهوة|عام|v60 coffee kit|تجربة القهوة المختصة بالبيت، هدية راقية وسعرها معقول
 ☕|مطحنة قهوة كهربائية احترافية|180|450|a|ya|قهوة|عام|coffee grinder burr|القهوة الطازجة تفرق، وهذي أكثر شي ينقص محبين القهوة
@@ -734,6 +738,6 @@ if(QP.get("r")==="1"){document.addEventListener("DOMContentLoaded",()=>{const b=
  <a id="supportBtn" target="_blank" rel="noopener" style="display:none;margin:14px auto 0;background:linear-gradient(135deg,#8a6a2c,#d9b76a,#a37a32);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 26px;font-size:16px;width:fit-content">☕ ادعمنا بأي مبلغ</a>
  <button id="shareSite" style="display:block;margin:10px auto 0;background:#fff;border:1.5px solid #d9c3a0;color:#7a1f3d;font:600 15px inherit;border-radius:999px;padding:10px 22px;cursor:pointer">💌 أو ادعمنا بنشر الموقع لأحبابك</button>
 </div></div>
-<footer style="text-align:center;color:#8c7b72;font-size:12px;line-height:1.8;padding:8px 20px 30px"><a href="hadaya/" style="display:inline-block;margin-bottom:10px;color:#7a1f3d;font-size:14px;font-weight:600">📖 أفكار هدايا لكل مناسبة</a><br>🤍 شراك من عندنا يدعمنا ويخلينا نكمل مجانيين.<br>بصفتنا شركاء في برنامج Amazon Associates، نكسب عمولة من المشتريات المؤهلة بدون أي تكلفة إضافية عليك.</footer>
+<footer style="text-align:center;color:#8c7b72;font-size:12px;line-height:1.8;padding:8px 20px 30px"><a href="hadaya/" style="display:inline-block;margin-bottom:10px;color:#7a1f3d;font-size:14px;font-weight:600">📖 أفكار هدايا لكل مناسبة</a><br>🤍 شراك من عندنا يدعمنا ويخلينا نكمل مجانيين.<br>بصفتنا شركاء في برنامج Amazon Associates، نكسب عمولة من المشتريات المؤهلة، وكذلك من بعض المتاجر الشريكة، بدون أي تكلفة إضافية عليك.</footer>
 </body>
 </html>
