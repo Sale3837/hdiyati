@@ -217,7 +217,8 @@ const myId=store("hd_id")||("u"+Math.random().toString(36).slice(2,10));store("h
 
 // ---------- advisor ----------
 const STORES={dk:["DKNY","https://plrvq.com/g/o8vhdobxgs04ad7a3753414deb9469/"]};
-const shopLinks=q=>q&&q[0]=="@"&&STORES[q.slice(1)]?[STORES[q.slice(1)]]:[["أمازون","https://www.amazon.sa/s?k="+encodeURIComponent(q)+(AMZ_TAG?"&tag="+AMZ_TAG:"")]];
+const ALI="https://rzekl.com/g/1e8d11449404ad7a375316525dc3e8/";
+const shopLinks=(q,hi)=>{if(q&&q[0]=="@"&&STORES[q.slice(1)])return[STORES[q.slice(1)]];const L=[["أمازون","https://www.amazon.sa/s?k="+encodeURIComponent(q)+(AMZ_TAG?"&tag="+AMZ_TAG:"")]];if(hi&&hi<=200)L.push(["AliExpress",ALI+"?ulp="+encodeURIComponent("https://www.aliexpress.com/w/wholesale-"+q.trim().replace(/\s+/g,"-")+".html")]);return L};
 function openLink(u){if(/^https:\/\//.test(u))window.open(u,"_blank","noopener");}
 let lastGifts=[],msgList=[],pickMsg=0,design=0;
 const GIFTS_RAW=`👜|شنطة يد DKNY نسائية|600|1800|f|yae|أزياء|عيد ميلاد,تخرج,ذكرى زواج,يوم الأم,عام|@dk|شنطة ماركة نيويوركية تفرح فيها أي بنت
@@ -468,7 +469,7 @@ function localSuggest(more){
   const out=[],used={};
   for(const r of ranked){if(out.length>=6)break;const k=r.x.lk[0];if((used[k]||0)>=2&&ranked.length>12)continue;used[k]=(used[k]||0)+1;out.push(r)}
   out.forEach(r=>shownIds.add(r.x.i));
-  return out.map(({x,lm})=>({emoji:x.e,name:x.n,price:x.lo>budget?`تقريبًا ${x.lo}–${x.hi} ريال (أعلى شوي من ميزانيتك)`:(Math.min(x.hi,Math.max(budget,x.lo))<=x.lo?`تقريبًا ${x.lo} ريال`:`تقريبًا ${x.lo}–${Math.min(x.hi,Math.max(budget,x.lo))} ريال`),why:x.why,tag:lm?"على ذوقه":x.oc.includes(o)?"للمناسبة":"",q:x.q}));
+  return out.map(({x,lm})=>({emoji:x.e,name:x.n,price:x.lo>budget?`تقريبًا ${x.lo}–${x.hi} ريال (أعلى شوي من ميزانيتك)`:(Math.min(x.hi,Math.max(budget,x.lo))<=x.lo?`تقريبًا ${x.lo} ريال`:`تقريبًا ${x.lo}–${Math.min(x.hi,Math.max(budget,x.lo))} ريال`),why:x.why,tag:lm?"على ذوقه":x.oc.includes(o)?"للمناسبة":"",q:x.q,hi:x.hi}));
 }
 async function suggest(more){
   const btn=more?$("bMore"):$("bSuggest");btn.disabled=true;
@@ -515,7 +516,7 @@ function drawAll(){
   $("results").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function drawGifts(){
-  $("gList").innerHTML=lastGifts.map((x,i)=>`<div class="sug"><div class="n"><div class="ic">${esc(x.emoji||"🎁")}</div><div style="flex:1"><b>${esc(x.name)}</b><div class="pr">${esc(x.price||"")}${x.tag?` <span class="tag ok" style="margin-inline-start:6px">${esc(x.tag)}</span>`:""}</div></div></div><p>${esc(x.why||"")}</p><div class="row">${shopLinks(x.q||x.name).map(([n,u],k)=>`<a class="btn sm ${k?"ghost":"buy"}" data-buy="1" href="${esc(u)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">اطلبها من ${n} ↗</a>`).join("")}</div></div>`).join("");
+  $("gList").innerHTML=lastGifts.map((x,i)=>`<div class="sug"><div class="n"><div class="ic">${esc(x.emoji||"🎁")}</div><div style="flex:1"><b>${esc(x.name)}</b><div class="pr">${esc(x.price||"")}${x.tag?` <span class="tag ok" style="margin-inline-start:6px">${esc(x.tag)}</span>`:""}</div></div></div><p>${esc(x.why||"")}</p><div class="row">${shopLinks(x.q||x.name,x.hi).map(([n,u],k)=>`<a class="btn sm ${k?"ghost":"buy"}" data-buy="1" href="${esc(u)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">اطلبها من ${n} ↗</a>`).join("")}</div></div>`).join("");
   $("gList").onclick=async e=>{if(e.target.closest("[data-buy]"))setTimeout(()=>toast("اختيار موفّق 👌 لا تنسى تسوي له كرت تحت"),600);const u=e.target.closest("[data-u]"),a=e.target.closest("[data-add]");
     if(u)openLink(u.dataset.u);
     if(a){const x=lastGifts[+a.dataset.add];if(!wl){toast("سوّ قائمة أمنياتك أول");document.querySelector('.tabs button[data-v="vWish"]').click();return}
