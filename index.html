@@ -221,7 +221,8 @@ const ALI="https://rzekl.com/g/1e8d11449404ad7a375316525dc3e8/";
 const shopLinks=(q,hi)=>{if(q&&q[0]=="@"&&STORES[q.slice(1)])return[STORES[q.slice(1)]];const L=[["أمازون","https://www.amazon.sa/s?k="+encodeURIComponent(q)+(AMZ_TAG?"&tag="+AMZ_TAG:"")]];if(hi&&hi<=200)L.push(["AliExpress",ALI+"?ulp="+encodeURIComponent("https://www.aliexpress.com/w/wholesale-"+q.trim().replace(/\s+/g,"-")+".html")]);return L};
 function openLink(u){if(/^https:\/\//.test(u))window.open(u,"_blank","noopener");}
 let lastGifts=[],msgList=[],pickMsg=0,design=0;
-const GIFTS_RAW=`🕶️|نظارة شمسية رجالي ماركة (راي بان وغيرها)|350|1000|m|ya|أزياء,سفر|عيد ميلاد,تخرج,عام|@ew|ستايل وحماية من شمسنا القوية
+const GIFTS_RAW=`🕶️|نظارة راي بان ميتا الذكية|1400|2200|a|ya|تقنية,أزياء,تصوير|عيد ميلاد,تخرج,ذكرى زواج,عام|ray-ban meta smart glasses|تصوّر وتسمع وتتكلم وهي على عيونه
+🕶️|نظارة شمسية رجالي ماركة (راي بان وغيرها)|350|1000|m|ya|أزياء,سفر|عيد ميلاد,تخرج,عام|@ew|ستايل وحماية من شمسنا القوية
 🕶️|نظارة شمسية نسائية ماركة|350|1200|f|ya|أزياء,سفر|عيد ميلاد,تخرج,ذكرى زواج,عام|@ew|تكمّل إطلالتها وتحمي عيونها
 👜|شنطة يد DKNY نسائية|600|1800|f|yae|أزياء|عيد ميلاد,تخرج,ذكرى زواج,يوم الأم,عام|@dk|شنطة ماركة نيويوركية تفرح فيها أي بنت
 👛|محفظة نسائية DKNY|250|600|f|ya|أزياء|عيد ميلاد,تخرج,عام|@dk|صغيرة وفخمة وتستخدمها كل يوم
@@ -450,22 +451,26 @@ const GIFTS_RAW=`🕶️|نظارة شمسية رجالي ماركة (راي ب�
 const AMZ_TAG="hdiyati-21"; // كود عمولة أمازون
 const NORM={"كشتات":"كشتات وبر"};
 const GIFTS=GIFTS_RAW.trim().split("\n").map(l=>{const [e,n,lo,hi,g,ag,lk,oc,q,why]=l.split("|");return{e,n,lo:+lo,hi:+hi,g,ag,lk:lk.split(",").map(x=>NORM[x]||x),oc:oc.split(","),q,why}});
-const KW=[[/قهو|كوفي|كافي/,"قهوة"],[/عطر|عطور|بخور|عود|ريح/,"عطور"],[/جوال|تقني|الكترون|إلكترون|أجهز|الجديد/,"تقنية"],[/رياض|جيم|نادي|مشي|جري|كور|صحته|لياق/,"رياضة"],[/طبخ|مطبخ|حلا|خبز/,"طبخ"],[/قراء|كتب|كتاب|روايات|هدوء|رايق/,"قراءة"],[/سفر|يسافر|رحل/,"سفر"],[/ألعاب|العاب|بلاي|قيم|سويتش/,"ألعاب"],[/أناق|اناق|لبس|موض|شنط|ستايل|أزياء|ازياء/,"أزياء"],[/زراع|نبات|ورد/,"زراعة"],[/سيار|تفحيط|موتر/,"سيارات"],[/تصوير|كامير|صور/,"تصوير"],[/عناي|بشر|مكياج|شعر|ظهر|رقب|تعب|مساج|راحة|الراحة|بيتوتي/,"عناية"],[/بر|كشت|مخيم|طلعات|الطلعات/,"كشتات وبر"],[/رسم|فن|خط/,"فن ورسم"],[/موسيق|عود |بيانو|أغاني/,"موسيقى"],[/صلا|قرآن|قران|دين|مسبح/,"روحانيات"],[/ساع/,"ساعات"],[/ديكور|بيت|البيت|مجلس/,"ديكور"],[/عملي/,"تقنية"],[/كل شي|كل شيء/,"عام"]];
+const KW=[[/قهو|كوفي|كافي/,"قهوة"],[/عطر|عطور|بخور|عود|ريح/,"عطور"],[/جوال|تقني|الكترون|إلكترون|أجهز|الجديد/,"تقنية"],[/رياض|جيم|نادي|مشي|جري|كور|صحته|لياق/,"رياضة"],[/طبخ|مطبخ|حلا|خبز/,"طبخ"],[/قراء|كتب|كتاب|روايات|هدوء|رايق/,"قراءة"],[/سفر|يسافر|رحل/,"سفر"],[/ألعاب|العاب|بلاي|قيم|سويتش/,"ألعاب"],[/أناق|اناق|لبس|موض|شنط|ستايل|أزياء|ازياء/,"أزياء"],[/زراع|نبات|ورد/,"زراعة"],[/سيار|تفحيط|موتر/,"سيارات"],[/تصوير|كامير|صور/,"تصوير"],[/عناي|بشر|مكياج|شعر|ظهر|رقب|تعب|مساج|راحة|الراحة|بيتوتي/,"عناية"],[/بر|كشت|مخيم|طلعات|الطلعات/,"كشتات وبر"],[/رسم|فن|خط/,"فن ورسم"],[/موسيق|عود |بيانو|أغاني/,"موسيقى"],[/صلا|قرآن|قران|دين|مسبح/,"روحانيات"],[/ساع/,"ساعات"],[/نظار/,"أزياء"],[/ديكور|بيت|البيت|مجلس/,"ديكور"],[/عملي/,"تقنية"],[/كل شي|كل شيء/,"عام"]];
 let shownIds=new Set();
 function wantLikes(){const s=new Set([...likes].map(i=>LIKES[i].replace(/^\S+\s/,"")));const a=$("about").value;KW.forEach(([r,k])=>{if(r.test(a))s.add(k)});return s}
 function ageSet(){const w=WHO[who],age=num($("age").value);
   if(age)return [age<12?"k":age<22?"y":age<58?"a":"e"];
   if(/طف/.test(w))return["k"];if(/^جد/.test(w))return["e"];if(w==="ولدي"||w==="بنتي")return["k","y"];
   if(["أمي","أبوي","خالتي","عمتي","خالي","عمي"].includes(w))return["a","e"];return["y","a"]}
+const STOPW=new Set(["يحب","تحب","يبغى","تبغى","ودي","ابغى","أبغى","ابغا","أبغا","وايد","مره","مرة","كثير","حق","عشان","هدية","هديه","شي","شيء","اللي","الي","يعني","فيه","عنده","عندها","يموت","تموت"]);
+const nrm=t=>t.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase();
+function aboutTokens(){return nrm($("about").value).split(/[^\p{L}\p{N}]+/u).map(t=>t.replace(/^ال/,"")).filter(t=>t.length>=3&&!STOPW.has(t))}
+function nameHit(x,tk){const n=nrm(x.n).replace(/\bال/g,"");return tk.filter(t=>n.includes(t)).length}
 function localSuggest(more){
   const budget=num($("budget").value)||300,F=isF(),ags=ageSet(),want=wantLikes(),o=OCC[occ],w=WHO[who];
   const rom=["زوجتي","زوجي","خطيبتي","خطيبي"].includes(w);
   if(!more)shownIds=new Set();
   const base=GIFTS.map((x,i)=>({...x,i})).filter(x=>!shownIds.has(x.i)&&(x.g==="a"||x.g===(F?"f":"m"))&&x.ag.split("").some(a=>ags.includes(a)));
-  let cap=budget*1.05,pool=base.filter(x=>x.lo<=cap);window._over=false;
+  const tk=aboutTokens();let cap=budget*1.05,pool=base.filter(x=>x.lo<=cap||nameHit(x,tk)>=Math.min(2,tk.length));window._over=false;
   const okLike=p=>!want.size||p.filter(x=>x.lk.some(k=>want.has(k))).length>=3;
-  for(const m of[1.6,2.5,4,1e9]){if(pool.length>=6&&okLike(pool))break;cap=budget*m;pool=base.filter(x=>x.lo<=cap);window._over=true}
-  const sc=x=>{const lm=x.lk.filter(k=>want.has(k)).length;let s=lm*6;if(x.oc.includes(o))s+=4;else if(x.oc.includes("عام"))s+=1;
+  for(const m of[1.6,2.5,4,1e9]){if(pool.length>=6&&okLike(pool))break;cap=budget*m;pool=base.filter(x=>x.lo<=cap||nameHit(x,tk)>=Math.min(2,tk.length));window._over=true}
+  const sc=x=>{const lm=x.lk.filter(k=>want.has(k)).length;let s=lm*6+nameHit(x,tk)*10;if(x.oc.includes(o))s+=4;else if(x.oc.includes("عام"))s+=1;
     if(rom&&x.oc.some(c=>["ذكرى زواج","خطوبة","ملكة"].includes(c)))s+=2;if(x.hi>=budget*.45)s+=1.5;if(want.size&&!lm&&!x.lk.includes("عام"))s-=8;return s+Math.random()*2.2};
   const ranked=pool.map(x=>({x,s:sc(x),lm:x.lk.some(k=>want.has(k))})).sort((a,b)=>b.s-a.s);
   const out=[],used={};
