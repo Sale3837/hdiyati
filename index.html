@@ -14,7 +14,7 @@
 <meta name="description" content="محتار وش تهدي؟ اختر لمين الهدية والمناسبة ووش يحب، ونقترح لك هدايا مناسبة لميزانيتك من أمازون ونون، وتصمم كرت إهداء فخم بكلام جاهز.">
 <meta property="og:title" content="هديتي 🎁 وش أهدي؟">
 <meta property="og:description" content="اقتراحات هدايا على ذوقه وكرت إهداء فخم بثواني">
-<meta property="og:type" content="website"><link rel="canonical" href="https://sale3837.github.io/hdiyati/"><meta name="theme-color" content="#7a1f3d">
+<meta property="og:type" content="website"><link rel="canonical" href="https://bs711.com/"><meta name="theme-color" content="#7a1f3d">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
@@ -711,7 +711,7 @@ $("bGuestCTA").onclick=()=>{document.querySelector('.tabs button[data-v="vWish"]
 
 const SUPPORT_URL=""; // رابط صفحة الدعم (PayPal.me أو غيره)
 document.addEventListener("DOMContentLoaded",()=>{if(SUPPORT_URL){$("supportBtn").href=SUPPORT_URL;$("supportBtn").style.display="block"}else{$("supportTxt").innerHTML="إذا ساعدك الموقع تلقى الهدية المناسبة، أو عجبك الكرت، أو فرّحت أحد بفكرة من عندنا…<br>ادعمنا بنشره لأحبابك، عشان نكمل نطوّره ويبقى مجاني للكل 🎁";$("shareSite").textContent="💌 انشر الموقع لأحبابك"}
-$("shareSite").onclick=async()=>{const u="https://sale3837.github.io/hdiyati/",t="محتار وش تهدي؟ 🎁 جرّب «هديتي»: يقترح لك هدايا على ذوقه ويسوي لك كرت إهداء فخم مجانًا";
+$("shareSite").onclick=async()=>{const u="https://bs711.com/",t="محتار وش تهدي؟ 🎁 جرّب «هديتي»: يقترح لك هدايا على ذوقه ويسوي لك كرت إهداء فخم مجانًا";
  try{if(navigator.share){await navigator.share({title:"هديتي",text:t,url:u});return}}catch(e){return}
  location.href="https://wa.me/?text="+encodeURIComponent(t+"\n"+u)};});
 
@@ -722,7 +722,7 @@ $("bRem")&&($("bRem").onclick=()=>{
   const d=$("remDate").value;if(!d){toast("اختر تاريخ المناسبة أول");return}
   const before=+$("remBefore").value,o=OCC[occ]==="بدون مناسبة"?"مناسبة":OCC[occ],nm=remName();
   const title=`🎁 ${o} ${nm}`,F=isF(),hd=F?"هديتها":"هديته",la=F?"لها":"له",hn=F?"تهنيها":"تهنيه";
-  const url=`https://sale3837.github.io/hdiyati/?who=${encodeURIComponent(WHO[who])}&occ=${encodeURIComponent(OCC[occ])}&r=1`;
+  const url=`https://bs711.com/?who=${encodeURIComponent(WHO[who])}&occ=${encodeURIComponent(OCC[occ])}&r=1`;
   const desc=`باقي ${before===1?"يوم":before+" أيام"} على ${o} ${nm} 🤍\nلا تخليها آخر لحظة… اختر ${hd} وسوّ ${la} كرت فخم من هديتي:\n${url}`;
   const dt=d.replace(/-/g,""),nx=new Date(d);nx.setDate(nx.getDate()+1);const dt2=nx.toISOString().slice(0,10).replace(/-/g,"");
   const now=new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
